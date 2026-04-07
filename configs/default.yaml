@@ -1,0 +1,53 @@
+# VadCLIP-TTA Configuration File
+
+# Model Configuration
+model:
+  clip_model: "ViT-B/32"
+  feature_dim: 512
+  pretrained_model: "checkpoints/model_xd.pth"
+
+# Clustering Algorithm Configuration
+clustering:
+  # Choose method: "tc_osc" or "dd_osc"
+  method: "tc_osc"
+
+  # TC-OSC Parameters (Temporally-Coherent Online Spherical Clustering)
+  tc_osc:
+    alpha: 0.2              # EMA smoothing coefficient
+    gamma: 0.15            # Gaussian kernel width
+    cluster_lr: 0.05       # Cluster center learning rate
+    novel_threshold: 0.8    # Novel pattern threshold
+    confirm_window: 5      # Confirmation window size
+    max_clusters: 10        # Maximum number of clusters
+
+  # DD-OSC Parameters (Density-Driven Online Spherical Clustering)
+  dd_osc:
+    radius: 0.15           # Cluster radius threshold
+    decay_rate: 0.99       # Global density decay rate
+    theta_sparse: 5.0       # Sparse threshold
+    theta_normal: 50.0      # Normal threshold
+    gamma: 0.1             # Distance smoothing coefficient
+    k: 2.0                # Density mapping steepness
+    lr: 0.05              # Learning rate
+    epsilon: 0.01          # Dead cluster threshold
+
+# Visualization Configuration
+visualization:
+  enable: true
+  output_dir: "output_single_video"
+  generate_video: true
+  video_fps: 10
+
+# Data Paths
+data:
+  feature_dir: "features/test/XDTestClipFeatures"
+  annotation_file: "list/annotations_multiclasses.txt"
+  clip_csv: "list/xd_CLIP_rgbtest.csv"
+
+# Two-Phase Visualization
+two_phase:
+  collect_only: false
+  replay_visualization: false
+  data_output_dir: "collected_data"
+
+# TODO: Add more configuration options as needed
